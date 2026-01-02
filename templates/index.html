@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Dashboard</title>
+    <style>
+        /* --- 全局和字体设置 --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* --- 主要内容容器 --- */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        /* --- 按钮区域 --- */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px; /* 按钮之间的间距 */
+            margin-bottom: 30px;
+        }
+
+        /* --- 通用按钮样式 --- */
+        button {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px); /* 轻微上浮效果 */
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- 特定按钮颜色 --- */
+        .btn-update {
+            background-color: #3498db; /* 蓝色 */
+        }
+        .btn-update:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-reset {
+            background-color: #f39c12; /* 橙色 */
+        }
+        .btn-reset:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-remove {
+            background-color: #e74c3c; /* 红色 */
+        }
+        .btn-remove:hover {
+            background-color: #c0392b;
+        }
+
+        /* --- 表格样式 --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        thead {
+            background-color: #ecf0f1;
+        }
+
+        th {
+            font-weight: 600;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        tbody tr:hover {
+            background-color: #f9f9f9; /* 行悬停效果 */
+        }
+
+        /* 最后一个单元格（按钮）右对齐 */
+        td:last-child {
+            text-align: right;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>City Weather</h1>
+
+    <div class="actions">
+        <form action="/cities/update" method="post" style="display: inline-block;">
+            <button type="submit" class="btn-update">Update Weather</button>
+        </form>
+        <form action="/cities/reset" method="post" style="display: inline-block;">
+            <button type="submit" class="btn-reset">Reset City List</button>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>City</th>
+                <th>Temperature</th>
+                <th>Updated at</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for city in cities %}
+            <tr>
+                <td>{{ city.name }}</td>
+                <td>{{ "%.1f"|format(city.temperature) }} °C</td>
+                <td>{{ city.last_updated.strftime('%Y-%m-%d %H:%M:%S') if city.last_updated else 'N/A' }}</td>
+                <td>
+                    <form action="/cities/remove/{{ city.id }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-remove">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
